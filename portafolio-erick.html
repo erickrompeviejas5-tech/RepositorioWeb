@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio Técnico - Erick</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #12161f;
+      color: #e6edf3;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #1f2937;
+      padding: 24px;
+      text-align: center;
+      border-bottom: 2px solid #3b82f6;
+    }
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 28px;
+    }
+    header p {
+      margin: 0;
+      color: #9ca3af;
+    }
+    .seccion {
+      max-width: 960px;
+      margin: 28px auto;
+      padding: 0 20px;
+    }
+    .seccion h2 {
+      font-size: 20px;
+      color: #60a5fa;
+      border-bottom: 1px solid #2d3748;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .tarjeta {
+      background-color: #1b2230;
+      border: 1px solid #2d3748;
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tarjeta h3 {
+      margin: 0 0 8px 0;
+      font-size: 17px;
+      color: #f3f4f6;
+    }
+    .ruta {
+      font-size: 12px;
+      color: #93c5fd;
+      margin-bottom: 8px;
+      font-family: Consolas, monospace;
+    }
+    .tarjeta p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #d1d5db;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 9px 14px;
+      background-color: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+    .arbol {
+      background-color: #1b2230;
+      border: 1px solid #2d3748;
+      border-radius: 10px;
+      padding: 16px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #e5e7eb;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Portafolio - Erick</h1>
+    <p>Organización de carpetas, ejercicios prácticos e investigaciones</p>
+  </header>
+
+  <section class="seccion">
+    <h2>Carpetas del proyecto</h2>
+    <div class="arbol">
+      / (raíz)<br>
+      ├── practicas/ &rarr; Ejercicios de HTML, tablas, formularios, CSS y Bootstrap<br>
+      ├── investigaciones/ &rarr; Documentos y resúmenes de temas investigados<br>
+      └── recursos/ &rarr; Imágenes, materiales o archivos de apoyo
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h2>Prácticas</h2>
+    <div class="grid">
+      <article class="tarjeta">
+        <div>
+          <div class="ruta">practicas/Calderon.html</div>
+          <h3>HTML Básico</h3>
+          <p><strong>Explicación:</strong> Estructura inicial del documento, títulos, listas, imágenes y enlaces.</p>
+        </div>
+        <a class="btn" href="practicas/Calderon.html">Abrir práctica</a>
+      </article>
+
+      <article class="tarjeta">
+        <div>
+          <div class="ruta">practicas/erick.html</div>
+          <h3>Tablas y Formularios</h3>
+          <p><strong>Explicación:</strong> Combinación de celdas con <code>colspan</code>/<code>rowspan</code> y controles de formulario.</p>
+        </div>
+        <a class="btn" href="practicas/erick.html">Abrir práctica</a>
+      </article>
+
+      <article class="tarjeta">
+        <div>
+          <div class="ruta">practicas/erickC.html</div>
+          <h3>Estilos CSS</h3>
+          <p><strong>Explicación:</strong> Reglas en línea, por etiqueta, clase e ID para cambiar apariencia y distribución.</p>
+        </div>
+        <a class="btn" href="practicas/erickC.html">Abrir práctica</a>
+      </article>
+
+      <article class="tarjeta">
+        <div>
+          <div class="ruta">practicas/boostrap.html</div>
+          <h3>Bootstrap</h3>
+          <p><strong>Explicación:</strong> Uso de grillas, tarjetas y botones responsivos del framework.</p>
+        </div>
+        <a class="btn" href="practicas/boostrap.html">Abrir práctica</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h2>Investigaciones</h2>
+    <div class="grid">
+      <article class="tarjeta">
+        <div>
+          <div class="ruta">investigaciones/investigacion-1.html</div>
+          <h3>Investigación 1</h3>
+          <p><strong>Explicación:</strong> Análisis de conceptos clave, comparativa de herramientas y conclusiones técnicas.</p>
+        </div>
+        <a class="btn" href="investigaciones/investigacion-1.html">Ver investigación</a>
+      </article>
+
+      <article class="tarjeta">
+        <div>
+          <div class="ruta">investigaciones/investigacion-2.html</div>
+          <h3>Investigación 2</h3>
+          <p><strong>Explicación:</strong> Revisión de protocolos, flujos de trabajo o buenas prácticas aplicadas al tema.</p>
+        </div>
+        <a class="btn" href="investigaciones/investigacion-2.html">Ver investigación</a>
+      </article>
+    </div>
+  </section>
+
+</body>
+</html>
