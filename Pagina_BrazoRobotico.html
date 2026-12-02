@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brazo Robótico — Control Web</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --success: #22c55e;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 840px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    header {
+      grid-column: 1 / -1;
+      background: var(--card);
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .col-left, .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 8px;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    button {
+      background: #283548;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.05s;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .canvas-wrap {
+      background: radial-gradient(circle at 50% 45%, #131c31 0%, #090e1a 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    svg#armSvg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    .log-box {
+      max-height: 185px;
+      overflow-y: auto;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 4px;
+      color: #cbd5e1;
+      gap: 10px;
+    }
+
+    .log-time {
+      color: var(--muted);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Brazo Robótico — Control Web</h1>
+        <small style="color: var(--muted);">Rango: 0°–90° | Codo: 0°–90° | Pinza: 0°–45°</small>
+      </div>
+      <div class="status">
+        <span class="dot"></span>
+        <span>Sistema Activo</span>
+      </div>
+    </header>
+
+    <div class="col-left">
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">1. Rango (0° – 90°)</span>
+          <span class="badge" id="valRango">45°</span>
+        </div>
+        <input type="range" id="sliderRango" min="0" max="90" value="45" />
+        <div class="btn-group">
+          <button onclick="ajustarControl('rango', -10, 'Bajar / recoger rango')">◀ Bajar (-10°)</button>
+          <button onclick="ajustarControl('rango', 10, 'Subir / extender rango')">Subir (+10°) ▶</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">2. Codo (0° – 90°)</span>
+          <span class="badge" id="valCodo">45°</span>
+        </div>
+        <input type="range" id="sliderCodo" min="0" max="90" value="45" />
+        <div class="btn-group">
+          <button onclick="ajustarControl('codo', -10, 'Flexionar codo')">↩ Flexionar (-10°)</button>
+          <button onclick="ajustarControl('codo', 10, 'Extender codo')">Extender (+10°) ↪</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">3. Pinza (0° – 45°)</span>
+          <span class="badge" id="valPinza">Abierta (10°)</span>
+        </div>
+        <input type="range" id="sliderPinza" min="0" max="45" value="10" />
+        <div class="btn-group">
+          <button class="btn-primary" onclick="fijarPinza(0, 'Abrir pinza')">Abrir Pinza (0°)</button>
+          <button onclick="fijarPinza(45, 'Cerrar pinza')">Cerrar Pinza (45°)</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-right">
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">Vista del Brazo Robótico</span>
+          <span class="badge" id="coordsBadge">Pinza: (0, 0)</span>
+        </div>
+        <div class="canvas-wrap">
+          <svg id="armSvg" viewBox="0 0 380 290" aria-label="Brazo robótico articulado">
+            <defs>
+              <linearGradient id="metalDark" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#475569" />
+                <stop offset="50%" stop-color="#334155" />
+                <stop offset="100%" stop-color="#1e293b" />
+              </linearGradient>
+              <linearGradient id="armPrimary" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="55%" stop-color="#0284c7" />
+                <stop offset="100%" stop-color="#0369a1" />
+              </linearGradient>
+              <linearGradient id="armSecondary" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#94a3b8" />
+                <stop offset="50%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#475569" />
+              </linearGradient>
+              <pattern id="gridPattern" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1e293b" stroke-width="0.7" />
+              </pattern>
+            </defs>
+
+            <rect width="380" height="290" fill="url(#gridPattern)" />
+
+            <line x1="18" y1="258" x2="362" y2="258" stroke="#475569" stroke-width="3" stroke-linecap="round" />
+            <rect id="turntableBase" x="48" y="246" width="104" height="12" rx="3" fill="url(#metalDark)" stroke="#64748b" stroke-width="1.2" />
+            <circle cx="58" cy="252" r="2" fill="#94a3b8" />
+            <circle cx="142" cy="252" r="2" fill="#94a3b8" />
+
+            <path d="M 68 246 L 76 222 L 124 222 L 132 246 Z" fill="url(#metalDark)" stroke="#64748b" stroke-width="1.4" />
+            <rect id="baseIndicator" x="83" y="206" width="34" height="20" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+
+            <g id="arm1Group" transform="translate(100, 214) rotate(-45)">
+              <rect x="-12" y="-13" width="122" height="26" rx="13" fill="url(#armPrimary)" stroke="#7dd3fc" stroke-width="1.4" />
+              <rect x="16" y="-5" width="66" height="10" rx="5" fill="#0f172a" opacity="0.55" />
+              <circle cx="24" cy="0" r="2.5" fill="#bae6fd" />
+              <circle cx="49" cy="0" r="2.5" fill="#bae6fd" />
+              <circle cx="74" cy="0" r="2.5" fill="#bae6fd" />
+            </g>
+
+            <g id="arm2Group" transform="translate(169, 145) rotate(0)">
+              <rect x="-10" y="-10" width="104" height="20" rx="10" fill="url(#armSecondary)" stroke="#cbd5e1" stroke-width="1.3" />
+              <line x1="16" y1="0" x2="70" y2="0" stroke="#1e293b" stroke-width="5" stroke-linecap="round" />
+              <circle cx="24" cy="0" r="2" fill="#e2e8f0" />
+              <circle cx="62" cy="0" r="2" fill="#e2e8f0" />
+            </g>
+
+            <g id="gripperGroup" transform="translate(253, 145) rotate(0)">
+              <rect x="-6" y="-11" width="16" height="22" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+              <circle cx="4" cy="-5" r="3" fill="#64748b" stroke="#cbd5e1" stroke-width="1" />
+              <circle cx="4" cy="5" r="3" fill="#64748b" stroke="#cbd5e1" stroke-width="1" />
+
+              <g id="jawTopGroup" transform="translate(8, -6) rotate(-25)">
+                <path d="M 0 -2 L 16 -5 L 28 2 L 24 6 L 13 1 L 0 2 Z" fill="#22c55e" stroke="#86efac" stroke-width="1.2" stroke-linejoin="round" />
+              </g>
+              <g id="jawBottomGroup" transform="translate(8, 6) rotate(25)">
+                <path d="M 0 -2 L 13 -1 L 24 -6 L 28 -2 L 16 5 L 0 2 Z" fill="#22c55e" stroke="#86efac" stroke-width="1.2" stroke-linejoin="round" />
+              </g>
+            </g>
+
+            <g transform="translate(100, 214)">
+              <circle cx="0" cy="0" r="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2.2" />
+              <circle cx="0" cy="0" r="7" fill="#0f172a" stroke="#7dd3fc" stroke-width="1.5" />
+              <circle cx="0" cy="0" r="2.5" fill="#38bdf8" />
+            </g>
+
+            <g id="jointCodo" transform="translate(169, 145)">
+              <circle cx="0" cy="0" r="11" fill="#1e293b" stroke="#cbd5e1" stroke-width="2" />
+              <circle cx="0" cy="0" r="5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+              <circle cx="0" cy="0" r="2" fill="#f8fafc" />
+            </g>
+
+            <g id="jointPinza" transform="translate(253, 145)">
+              <circle cx="0" cy="0" r="7" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8" />
+              <circle cx="0" cy="0" r="2.5" fill="#f8fafc" />
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">Registro de Movimientos</span>
+          <button style="padding: 5px 10px; font-size: 0.78rem;" onclick="limpiarHistorial()">Limpiar</button>
+        </div>
+        <div class="log-box" id="logBox">
+          <div class="log-item">
+            <span>Sistema inicializado (Rango: 45°, Codo: 45°, Pinza: 10°)</span>
+            <span class="log-time">--:--:--</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const estado = {
+      rango: 45,
+      codo: 45,
+      pinza: 10
+    };
+
+    const sliderRango = document.getElementById('sliderRango');
+    const sliderCodo = document.getElementById('sliderCodo');
+    const sliderPinza = document.getElementById('sliderPinza');
+    const logBox = document.getElementById('logBox');
+
+    const BASE_X = 100;
+    const BASE_Y = 214;
+    const L1 = 98;
+    const L2 = 84;
+
+    function dibujarBrazo() {
+      const rad1 = (estado.rango * Math.PI) / 180;
+      const elbowX = BASE_X + L1 * Math.cos(rad1);
+      const elbowY = BASE_Y - L1 * Math.sin(rad1);
+
+      const anguloMundoCodo = estado.rango - (90 - estado.codo);
+      const rad2 = (anguloMundoCodo * Math.PI) / 180;
+      const wristX = elbowX + L2 * Math.cos(rad2);
+      const wristY = elbowY - L2 * Math.sin(rad2);
+
+      const anguloVisual1 = (Math.atan2(BASE_Y - elbowY, elbowX - BASE_X) * 180) / Math.PI;
+      const anguloVisual2 = (Math.atan2(elbowY - wristY, wristX - elbowX) * 180) / Math.PI;
+
+      document.getElementById('arm1Group').setAttribute(
+        'transform',
+        `translate(${BASE_X}, ${BASE_Y}) rotate(${(-anguloVisual1).toFixed(1)})`
+      );
+
+      document.getElementById('arm2Group').setAttribute(
+        'transform',
+        `translate(${elbowX.toFixed(1)}, ${elbowY.toFixed(1)}) rotate(${(-anguloVisual2).toFixed(1)})`
+      );
+
+      document.getElementById('jointCodo').setAttribute(
+        'transform',
+        `translate(${elbowX.toFixed(1)}, ${elbowY.toFixed(1)})`
+      );
+
+      document.getElementById('jointPinza').setAttribute(
+        'transform',
+        `translate(${wristX.toFixed(1)}, ${wristY.toFixed(1)})`
+      );
+
+      document.getElementById('gripperGroup').setAttribute(
+        'transform',
+        `translate(${wristX.toFixed(1)}, ${wristY.toFixed(1)}) rotate(${(-anguloVisual2).toFixed(1)})`
+      );
+
+      const aperturaDeg = Math.max(0, 32 * (1 - estado.pinza / 45));
+      document.getElementById('jawTopGroup').setAttribute(
+        'transform',
+        `translate(8, -6) rotate(${(-aperturaDeg).toFixed(1)})`
+      );
+      document.getElementById('jawBottomGroup').setAttribute(
+        'transform',
+        `translate(8, 6) rotate(${aperturaDeg.toFixed(1)})`
+      );
+
+      document.getElementById('coordsBadge').textContent =
+        `Pinza: (${Math.round(wristX - BASE_X)}, ${Math.round(BASE_Y - wristY)})`;
+    }
+
+    sliderRango.addEventListener('input', (e) => {
+      estado.rango = parseInt(e.target.value, 10);
+      document.getElementById('valRango').textContent = `${estado.rango}°`;
+      dibujarBrazo();
+    });
+    sliderRango.addEventListener('change', (e) => {
+      const val = parseInt(e.target.value, 10);
+      actualizarMovimiento('rango', val, 'Ajustar rango');
+    });
+
+    sliderCodo.addEventListener('input', (e) => {
+      estado.codo = parseInt(e.target.value, 10);
+      document.getElementById('valCodo').textContent = `${estado.codo}°`;
+      dibujarBrazo();
+    });
+    sliderCodo.addEventListener('change', (e) => {
+      const val = parseInt(e.target.value, 10);
+      const accion = val >= 45 ? 'Extender codo' : 'Flexionar codo';
+      actualizarMovimiento('codo', val, accion);
+    });
+
+    sliderPinza.addEventListener('input', (e) => {
+      estado.pinza = parseInt(e.target.value, 10);
+      actualizarTextoPinza(estado.pinza);
+      dibujarBrazo();
+    });
+    sliderPinza.addEventListener('change', (e) => {
+      const val = parseInt(e.target.value, 10);
+      const accion = val >= 23 ? 'Cerrar pinza' : 'Abrir pinza';
+      actualizarMovimiento('pinza', val, accion);
+    });
+
+    function ajustarControl(control, delta, accion) {
+      const mapaSliders = {
+        rango: sliderRango,
+        codo: sliderCodo
+      };
+      const mapaBadges = {
+        rango: 'valRango',
+        codo: 'valCodo'
+      };
+      const slider = mapaSliders[control];
+      const nuevo = Math.min(parseInt(slider.max, 10), Math.max(parseInt(slider.min, 10), estado[control] + delta));
+      slider.value = nuevo;
+      estado[control] = nuevo;
+      document.getElementById(mapaBadges[control]).textContent = `${nuevo}°`;
+      dibujarBrazo();
+      actualizarMovimiento(control, nuevo, accion);
+    }
+
+    function fijarPinza(angulo, accion) {
+      sliderPinza.value = angulo;
+      estado.pinza = angulo;
+      actualizarTextoPinza(angulo);
+      dibujarBrazo();
+      actualizarMovimiento('pinza', angulo, accion);
+    }
+
+    function actualizarTextoPinza(angulo) {
+      const estadoTexto = angulo >= 23 ? 'Cerrada' : 'Abierta';
+      document.getElementById('valPinza').textContent = `${estadoTexto} (${angulo}°)`;
+    }
+
+    function actualizarMovimiento(articulacion, angulo, accion) {
+      const payload = {
+        articulacion,
+        accion,
+        angulo,
+        registrado_en: new Date().toISOString()
+      };
+      agregarAlHistorial(payload);
+      enviarDatos(payload);
+    }
+
+    function agregarAlHistorial(data) {
+      const hora = new Date().toLocaleTimeString();
+      const item = document.createElement('div');
+      item.className = 'log-item';
+      item.innerHTML = `
+        <span><strong>${data.accion}</strong> · ${data.articulacion} = <code>${data.angulo}°</code></span>
+        <span class="log-time">${hora}</span>
+      `;
+      logBox.prepend(item);
+    }
+
+    function limpiarHistorial() {
+      logBox.innerHTML = '';
+    }
+
+    async function enviarDatos(payload) {
+      fetch(`/mover?articulacion=${payload.articulacion}&angulo=${payload.angulo}`)
+        .catch(error => console.error('Error al comunicarse con el ESP32:', error));
+    }
+
+    dibujarBrazo();
+  </script>
+</body>
+</html>
