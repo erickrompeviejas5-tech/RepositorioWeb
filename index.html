@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio — Programación Web I</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <main class="container">
+    <header class="hero">
+      <span class="badge">Segundo Semestre • 23 Tareas</span>
+      <h1>Portafolio de <span>Programación Web I</span></h1>
+      <p>
+        Portal principal del repositorio. Selecciona uno de los dos portafolios
+        para explorar los proyectos, archivos entregados y la explicación de cada desarrollo.
+      </p>
+    </header>
+
+    <section class="cards-grid" aria-label="Selección de portafolios">
+      <!-- Tarjeta 1: Tu portafolio -->
+      <article class="card" data-tilt>
+        <div class="card-header">
+          <span class="tag">Rama 01 • Autor Principal</span>
+          <h2>Portafolio de Erick</h2>
+        </div>
+        <p class="card-desc">
+          Colección completa de las 23 tareas del semestre con código fuente,
+          archivos de entrega y explicación detallada paso a paso.
+        </p>
+        <ul class="card-meta">
+          <li>23 prácticas documentadas</li>
+          <li>HTML, CSS, JS y entregables</li>
+        </ul>
+        <a href="#" class="btn btn-primary" data-link="erick">
+          <span>Abrir mi portafolio</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </article>
+
+      <!-- Tarjeta 2: Portafolio del compañero -->
+      <article class="card" data-tilt>
+        <div class="card-header">
+          <span class="tag tag-alt">Rama 02 • Colaborador</span>
+          <h2>Portafolio del Compañero</h2>
+        </div>
+        <p class="card-desc">
+          Versión paralela de las 23 tareas del semestre con su propia estructura
+          de documentación y enfoque explicativo de resolución.
+        </p>
+        <ul class="card-meta">
+          <li>23 prácticas documentadas</li>
+          <li>Explicación independiente</li>
+        </ul>
+        <a href="#" class="btn btn-secondary" data-link="companero">
+          <span>Abrir portafolio del compañero</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p>Repositorio alojado en GitHub • Asignatura: Programación Web I</p>
+    </footer>
+  </main>
+
+  <!-- Toast de aviso mientras asignas las URLs -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
