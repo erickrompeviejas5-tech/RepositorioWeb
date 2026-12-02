@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio - Natan</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #ffffff;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 28px;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.95;
+    }
+    .bloque {
+      max-width: 960px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+    .bloque h2 {
+      font-size: 20px;
+      color: #0f766e;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid #0d9488;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 {
+      margin: 0 0 8px 0;
+      font-size: 17px;
+      color: #0f172a;
+    }
+    .etiqueta {
+      font-size: 12px;
+      color: #0f766e;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #475569;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 9px 14px;
+      background-color: #0f766e;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .btn:hover {
+      background-color: #115e59;
+    }
+    .lista-carpetas {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 18px 22px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .lista-carpetas ul {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Portafolio - Natan</h1>
+    <p>Recorrido por carpetas, prácticas desarrolladas y temas de investigación</p>
+  </header>
+
+  <section class="bloque">
+    <h2>Distribución en carpetas</h2>
+    <div class="lista-carpetas">
+      <ul>
+        <li><strong>practicas/:</strong> Reúne los ejercicios prácticos para construir páginas, formularios y diseños.</li>
+        <li><strong>investigaciones/:</strong> Contiene las consultas y resúmenes elaborados sobre los temas asignados.</li>
+        <li><strong>recursos/:</strong> Guarda archivos complementarios usados en las entregas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <h2>Prácticas</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="etiqueta">Carpeta: practicas/</div>
+          <h3>Presentación y Contenido</h3>
+          <p><strong>Enfoque:</strong> Organiza textos, listas, imágenes y enlaces para que el contenido sea claro de leer.</p>
+        </div>
+        <a class="btn" href="practicas/Calderon.html">Ver ejercicio</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="etiqueta">Carpeta: practicas/</div>
+          <h3>Cuadros y Datos de Usuario</h3>
+          <p><strong>Enfoque:</strong> Muestra cómo estructurar tablas combinadas y pedir distintos datos en un formulario.</p>
+        </div>
+        <a class="btn" href="practicas/erick.html">Ver ejercicio</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="etiqueta">Carpeta: practicas/</div>
+          <h3>Estilo Visual</h3>
+          <p><strong>Enfoque:</strong> Demuestra cómo personalizar colores, bloques y elementos usando reglas CSS.</p>
+        </div>
+        <a class="btn" href="practicas/erickC.html">Ver ejercicio</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="etiqueta">Carpeta: practicas/</div>
+          <h3>Diseño Adaptable</h3>
+          <p><strong>Enfoque:</strong> Aplica componentes listos y columnas que se acomodan según el espacio disponible.</p>
+        </div>
+        <a class="btn" href="practicas/boostrap.html">Ver ejercicio</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <h2>Investigaciones</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="etiqueta">Carpeta: investigaciones/</div>
+          <h3>Tema de Investigación 1</h3>
+          <p><strong>Enfoque:</strong> Resume los puntos principales, ventajas y casos de uso encontrados en la consulta.</p>
+        </div>
+        <a class="btn" href="investigaciones/investigacion-1.html">Abrir tema</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="etiqueta">Carpeta: investigaciones/</div>
+          <h3>Tema de Investigación 2</h3>
+          <p><strong>Enfoque:</strong> Expone ejemplos prácticos y diferencias clave para entender mejor cómo se aplica.</p>
+        </div>
+        <a class="btn" href="investigaciones/investigacion-2.html">Abrir tema</a>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
